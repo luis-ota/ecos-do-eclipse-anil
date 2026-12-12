@@ -1,0 +1,13 @@
+{
+  "name": "ecos-do-eclipse-anil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Echoes of the Indigo Eclipse — narrative game about guilt, time and second chances.",
+  "scripts": {
+    "build": "bun run scripts/standalone.js",
+    "serve": "bun run scripts/server.ts",
+    "play": "bun run scripts/play.js",
+    "test": "bun test"
+  }
+}

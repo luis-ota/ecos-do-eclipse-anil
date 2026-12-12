@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecos do Eclipse Anil — Echoes of the Indigo Eclipse</title>
+    <meta
+      name="description"
+      content="A 2.5D narrative adventure about guilt, time and second chances. Five threads of memory, seven endings."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='%23171326'/%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%23c9a86a' stroke-width='6'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="./art/overlook.png" as="image" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./src/echo.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="cinema" aria-hidden="true" hidden><div></div></div>
+    <div id="fade" aria-hidden="true">
+      <div class="seal"></div>
+      <span id="chapter"></span>
+      <strong id="chapter-title" lang="pt-BR"></strong>
+    </div>
+
+    <header id="hud" hidden>
+      <div class="hud-left">
+        <span id="hud-thread"></span>
+        <span id="objective"></span>
+      </div>
+      <div class="hud-center">
+        <span id="anxiety-label"></span>
+        <div class="anxiety-track"><div id="anxiety-fill"></div></div>
+      </div>
+      <nav class="hud-actions">
+        <button id="btn-journal" type="button" title="Journal (J)" aria-label="Journal">
+          <svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q6-2 10 1 4-3 10-1V5q-6-1-10 1v14M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+        </button>
+        <button id="btn-save" type="button" title="Save" aria-label="Save">
+          <svg viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3Zm3 0v6h9V3M7 21v-8h10v8"/></svg>
+        </button>
+        <button id="btn-menu" type="button" title="Return to title" aria-label="Return to title">
+          <svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="stage">
+      <section id="screen-title" class="screen">
+        <div class="sky"></div>
+        <div class="embers" aria-hidden="true"></div>
+        <div class="title-stack">
+          <h1 lang="pt-BR"><span class="overline">Ecos do</span> Eclipse <span class="anil">Anil</span></h1>
+          <nav class="main-menu" aria-label="Main menu">
+            <button id="btn-continue" hidden>Continue</button>
+            <button id="btn-new">New Game</button>
+            <button id="btn-gallery">Endings</button>
+            <button id="btn-options">Settings</button>
+          </nav>
+        </div>
+        <footer><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Select</footer>
+      </section>
+
+      <section id="screen-ending" class="screen" hidden>
+        <p id="ending-letter" class="ending-letter"></p>
+        <h2 id="ending-title"></h2>
+        <div class="ending-body">
+          <p id="ending-text"></p>
+          <p id="ending-vo" class="ending-vo"></p>
+        </div>
+        <h3 class="epilogue-heading">The present, rewritten</h3>
+        <div id="epilogue-cards" class="epilogue-cards"></div>
+        <p id="ending-stats" class="ending-stats"></p>
+        <div class="title-actions">
+          <button id="btn-ending-restart" type="button" class="btn-primary">Play again</button>
+          <button id="btn-ending-title" type="button" class="btn-secondary">Title screen</button>
+        </div>
+      </section>
+    </main>
+    <aside id="utilities">
+      <button id="btn-sound" aria-label="Mute sound" title="Sound">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="btn-full" aria-label="Toggle fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </aside>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title"></h2>
+      <section id="gallery" hidden>
+        <p id="endings-count"></p>
+        <ul id="endings-gallery"></ul>
+        <article id="recollection" lang="pt-BR" hidden>
+          <h3></h3>
+          <p></p>
+          <blockquote></blockquote>
+          <button id="back-gallery" lang="en">All endings</button>
+        </article>
+      </section>
+      <section id="journal" hidden>
+        <p id="journal-goal"></p>
+        <p id="echo-description" hidden>Win a turn-based encounter to lower anxiety by 10. Losing adds 5. You can leave freely.</p>
+        <button id="face-echo" hidden>Face echo</button>
+        <button id="return-library" hidden>Return to library</button>
+        <p id="memory-count"></p>
+        <ul id="memories"></ul>
+        <p id="observation-count"></p>
+        <div id="journal-notes" lang="pt-BR"></div>
+        <p>Examine objects to lower anxiety and reveal new choices.</p>
+        <button id="btn-log">Dialogue log</button>
+        <button id="journal-settings">Settings</button>
+      </section>
+      <section id="log" lang="pt-BR" hidden></section>
+      <section id="options" hidden>
+        <label>Sound <input id="sound" type="checkbox" checked></label>
+        <label>Text speed <select id="speed"><option value="1">Slow</option><option value="3" selected>Normal</option><option value="0">Instant</option></select></label>
+        <label>Frame limit <select id="fps"><option value="60">60 FPS</option><option value="30">30 FPS</option></select></label>
+        <label>Reduced motion <input id="motion" type="checkbox"></label>
+        <p>Click or tap to walk, examine a clue or talk. You can also walk with WASD or arrows and hold Shift to run.</p>
+        <p>E, Enter or Space to interact. J for the journal, L for recent dialogue and Esc for settings.</p>
+      </section>
+      <section id="confirm" hidden><p>Starting a new game replaces your current save. Discovered endings are kept.</p><button id="replace">Start over</button></section>
+      <form method="dialog"><button>Back</button></form>
+    </dialog>
+
+    <section id="dialogue" hidden>
+      <div id="choices" class="choices"></div>
+      <div id="dialogue-box" lang="pt-BR">
+        <div id="portrait" aria-hidden="true" hidden></div>
+        <p id="speaker" class="speaker narration"></p>
+        <p id="line-text" class="line-text"></p>
+        <button id="btn-next" type="button" lang="en" aria-label="Advance dialogue">▼</button>
+      </div>
+    </section>
+
+    <div id="touch-controls">
+      <div class="dpad">
+        <button type="button" data-dir="up">▲</button>
+        <button type="button" data-dir="left">◀</button>
+        <button type="button" data-dir="down">▼</button>
+        <button type="button" data-dir="right">▶</button>
+      </div>
+      <button type="button" id="btn-interact">A</button>
+    </div>
+
+    <p id="toast" class="toast" role="status"></p>
+    <p id="interact-hint" hidden></p>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
